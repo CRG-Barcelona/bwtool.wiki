@@ -1,9 +1,26 @@
 This isn't the most professional install process i.e. no automake, etc., but I've tried to make relatively simple.  The main requirement is that, bwtool being command-line utility for UNIX operating systems, to have standard tools installed like gcc and git.  Certainly modern versions of linux are set up for this, but a recent Mac OS X with XCode Developer app installed, and possibly Windows with Cygwin installed will do it as well.  
 
-1. Install the [GNU Scientific Library](http://www.gnu.org/software/gsl/).  Take note of the installation path: the directory where the include/ and lib/ subdirectories reside.
-2. Install [samtools](http://samtools.sourceforge.net/).  At the moment this is linked into the same library bwtool uses even though bwtool doesn't use sam or bam files.  Soon this requirement won't be necessary.  But for now make note of the samtools installation path containing the .h files and libbam.a.
-3. Install the basic library of the UCSC Genome Browser source tree (not the whole genome browser, don't worry):
+1. Make sure you have [libpng](http://www.libpng.org/pub/png/libpng.html) installed.  It is required for the UCSC library.  Many linux computers already have this installed in /usr/lib64/libpng.a or /usr/lib/libpng.a, but if not then install it, and make a note of where libpng.a resides.
+2. Set two environment variables: **PNGLIB** and **PNGINCL** to the path to libpng.a and the directory containing png.h respectively.  For example:
+
+    > $ export PNGLIB="/home/someone/lib/libpng.a"
+
+    > $ export PNGINCL="/home/someone/include"
+
+   using the bash shell.  Other shells have other commands to set environment variables.  To find out which shell your terminal is running, execute the command:
+
+   `$ echo $SHELL`
+
+   The environment variables can be set more permanently by placing those commands in the shell configuration file e.g. .bashrc, .bash_profile, or .profile in the home directory.  This isn't very necessary, but they will need to be set every time compiling the UCSC library code.
+
+2. Install the basic library of the UCSC Genome Browser source tree (not the whole genome browser, don't worry):
 
    `$ git clone http://genome-source.cse.ucsc.edu/kent.git`
 
-   This can take a while to download. The repository is several gigabytes in size.  It'll create a subdirectory wherever you run the command called "kent".  
+   This can take a while to download. The repository is several gigabytes in size.  It'll create a subdirectory wherever you run the command called "kent".  Compile the library:
+
+   `$ cd kent/src/lib/`
+
+   `$ make`
+
+   
