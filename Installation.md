@@ -15,9 +15,15 @@ This isn't the most professional install process i.e. no automake, etc., but I'v
 
 2. Install the basic library of the UCSC Genome Browser source tree (not the whole genome browser, don't worry):
 
-   > $ git clone http://genome-source.cse.ucsc.edu/kent.git
+   > $ mkdir jkweb_only
 
-   This can take a while to download. The repository is several gigabytes in size.  It'll create a subdirectory wherever you run the command called "kent".  Compile the library:
+   > $ cd jkweb_only/
+
+   > $ git init
+
+   > $ git remote add -t jkweb_only -f origin http://genome-source.cse.ucsc.edu/kent.git
+
+   This can take a while to download. The repository is around 10 GB in size.  The download uses this amount of space temporarily, but when the command finishes, only a few megabytes should remain.
 
    > $ cd kent/src/lib/ 
 
