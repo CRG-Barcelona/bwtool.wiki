@@ -23,7 +23,11 @@ This isn't the most professional install process i.e. no automake, etc., but I'v
 
    > $ git remote add -t jkweb_only -f origin http://genome-source.cse.ucsc.edu/kent.git
 
-   This can take a while to download. The repository is around 10 GB in size.  The download uses this amount of space temporarily, but when the command finishes, only a few megabytes should remain.
+   This can take a while to download. The repository is over 8 GB in size.  Anyway, the download proceeds to put everything in the .git subdirectory.  Once the command is finished, it is possible to check out the branch of code from the repository:
+
+   > $ git checkout jkweb_only
+
+   Now it is possible to make the library:
 
    > $ cd kent/src/lib/ 
 
