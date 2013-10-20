@@ -32,3 +32,7 @@ options:
                     the file.
    -verbose=n       output some progress info every n regions loaded
 ```
+
+## Examples
+***
+asf
