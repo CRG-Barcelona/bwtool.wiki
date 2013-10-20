@@ -1,6 +1,7 @@
 bwtool is a command-line utility for bigWig files.  bigWigs are an indexed and compressed form of wig file, a somewhat standard format for storing genome-wide real-valued signal data.  Much of the ENCODE processed data is in this form, and it is appearing more often in GEO as well.  The purpose of bwtool is to make these files more useful by providing some convenient functions.
 
 ## Functions
+
 * aggregate
 * chromgraph
 * distribution
@@ -21,10 +22,12 @@ bwtool is a command-line utility for bigWig files.  bigWigs are an indexed and c
 Installing bwtool should just be a matter of a few commands, hopefully.  Required are [libpng](http://www.libpng.org/), libm, and [zlib](http://www.zlib.net/), all of which are included in modern linux distributions or Macs with the XCode command-line utilities installed.
 
 To install:
-1. `$ git clone https://github.com/andypohl/bwtool.git`
-2. `$ cd bwtool/`
-3. `$ ./configure`
-4. `$ make`
-5. `$ sudo make install`
 
+```
+$ git clone https://github.com/andypohl/bwtool.git
+$ cd bwtool/
+$ ./configure
+$ make
+$ sudo make install
+```
 ## FAQ
