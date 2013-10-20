@@ -18,5 +18,5 @@ bwtool is a command-line utility for bigWig files.  bigWigs are an indexed and c
 * window
 
 ## Installation
-
+Installing bwtool should just be a matter of a few commands, hopefully.  Required are [libpng](http://www.libpng.org/), 
 ## FAQ
