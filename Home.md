@@ -18,5 +18,13 @@ bwtool is a command-line utility for bigWig files.  bigWigs are an indexed and c
 * window
 
 ## Installation
-Installing bwtool should just be a matter of a few commands, hopefully.  Required are [libpng](http://www.libpng.org/), 
+Installing bwtool should just be a matter of a few commands, hopefully.  Required are [libpng](http://www.libpng.org/), libm, and [zlib](http://www.zlib.net/), all of which are included in modern linux distributions or Macs with the XCode command-line utilities installed.
+
+To install:
+1. `$ git clone https://github.com/andypohl/bwtool.git`
+2. `$ cd bwtool/`
+3. `$ ./configure`
+4. `$ make`
+5. `$ sudo make install`
+
 ## FAQ
