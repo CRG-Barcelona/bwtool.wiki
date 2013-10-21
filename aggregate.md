@@ -173,7 +173,7 @@ $ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -ends -firstbase
 2. Standard deviation.
 3. Size (number of values used).
 
-For example:
+For example, for the -2 values in the default 3:3 running of the program are, in sorted order, 0.0, 1.0, and 4.0.  The middle value in the sorted list is 1.0 becomes the median, and the standard deviation is calculated as sqrt(((1.666667-0.0)^2+(1.666667-1)^2+(1.666667-4)^2)/3) = 1.699673.
 
 ```
 $ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -expanded
