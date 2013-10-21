@@ -261,7 +261,7 @@ $ bwtool agg 3:3 tmp.bed main.bigWig /dev/stdout
 3	4.500000
 ```
 
-To further confirm the clusters are correct, the **-cluster-sets** option can be used.  This will report which cluster each region is assigned to in a file, formatted in the following tripartite way: <original bed region><cluster assignment><aggregated region>.  This looks like:
+To further confirm the clusters are correct, the **-cluster-sets** option can be used.  This will report which cluster each region is assigned to in a file, formatted in the following tripartite way: \<original bed region\> \<cluster assignment\> \<aggregated region\>.  This looks like:
 
 ```
 $ bwtool agg 3:3 agg_clust1.bed main.bigWig /dev/null -cluster=2 -cluster-sets=/dev/stdout
@@ -273,4 +273,8 @@ chr	4	8	R2	0	-	1	chr	3	9	R2	0	-
 chr	11	15	R3	0	+	1	chr	10	16	R3	0	+
 ```
 
-Perhaps not very intuitively, the clusters are numbered from 0 to *n-1* and not from 1 to *n*.  Regions in the -1 cluster are the ones thrown out.  
+Perhaps not very intuitively, the clusters are numbered from 0 to *n-1* and not from 1 to *n*.  Regions in the -1 cluster are the ones thrown out.
+
+### Long-form and multiple aggregation
+
+Up until now, the 
