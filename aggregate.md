@@ -197,7 +197,7 @@ chr	28	35	R3	0	+
 chr	13	22	R4	0	-
 ```
 
-This means that the coordinates **are** (??) and the updated calculations are:
+This means that the coordinates used for R4 are 21,20,19:18,17,16 corresponding to data values of 2.0,2.0,4.0:4.0,10.0,3.0.  *If you were expecting the coordinates to in fact be 20,19,18:17,16,15 instead, it's important to note that because the center of odd-sized regions is placed 1/2 a base off-center to the left in plus-strand regions, the symmetric thing to do is to put them 1/2 a base off-center in the minus-strand regions.  Yes, coordinate calculus is frequently annoying in this way.*  Anyhow, the updated calculations are:
 
 | Base from center | Calculation | Result |
 | --- | --- | --- |
@@ -207,6 +207,8 @@ This means that the coordinates **are** (??) and the updated calculations are:
 |  1 | (5.0 + 3.0 + 6.0 + 4.0) ÷ 4 | 4.5 |
 |  2 | (6.0 + 3.0 + 4.0 + 10.0) ÷ 4 | 5.75 |
 |  3 | (5.0 + 10.0 + 4.0 + 3.0) ÷ 4 | 5.5 |
+
+
 
 which is what results when running bwtoool:
 
@@ -219,3 +221,4 @@ $ bwtool agg 3:3 agg2.bed main.bigWig /dev/stdout
 2	5.750000
 3	5.500000
 ```
+
