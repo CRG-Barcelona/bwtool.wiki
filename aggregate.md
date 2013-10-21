@@ -145,3 +145,24 @@ $ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -ends
 2	2.500000
 3	2.500000
 ```
+
+From this point, it may be worthwhile to examine a few other options.  **-firstbase**, does nothing really substantial other than center on a base instead of a base border.  The output is almost identical to adding an additional base to the *right* part of the left:right specification, except the base distance numbers are slightly different, e.g.: 
+
+```
+$ bwtool agg 3:4 agg1.bed main.bigWig /dev/stdout -ends 
+-3	5.333333
+-2	4.333333
+-1	4.666667
+1	3.000000
+2	2.500000
+3	2.500000
+4	3.000000
+$ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -ends -firstbase
+-3	5.333333
+-2	4.333333
+-1	4.666667
+0	3.000000
+1	2.500000
+2	2.500000
+3	3.000000
+```
