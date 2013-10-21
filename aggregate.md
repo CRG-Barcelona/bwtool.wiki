@@ -300,3 +300,67 @@ $ bwtool agg 3:3 agg_clust1_c1.bed,agg_clust1_c2.bed main.bigWig /dev/stdout -ex
 2	3.666667	4.000000	0.471405	3	4.000000	4.000000	1.000000	2
 3	2.666667	3.000000	0.471405	3	4.500000	4.500000	1.500000	2
 ```
+
+Multiple can also be used in a similar way.  In the example below, another dataset (second.bigWig), and a bed (R0) has been added to the previous one:
+
+```
+variableStep chrom=chr span=1
+1	4.0
+2	2.0
+3	3.0
+4	4.0
+5	4.0
+6	3.0
+7	3.0
+8	7.0
+9	8.0
+10	7.0
+11	7.0
+12	5.0
+13	1.0
+14	2.0
+15	3.0
+16	3.0
+17	4.0
+18	4.0
+19	4.0
+20	2.0
+21	2.0
+22	2.0
+23	1.0
+24	1.0
+25	1.0
+26	2.0
+27	1.0
+28	2.0
+29	3.0
+30	4.0
+31	4.0
+32	2.0
+33	2.0
+34	2.0
+35	2.0
+36	2.0
+```
+
+with bed:
+
+```
+chr	13	20	R0
+```
+
+making:
+
+![](http://cromatina.crg.eu/bwtool/two_bw.png)
+
+Aggregating the two datasets together just echoes the data at a desired range, because with only one region, no averaging is done.  But two columns are made: the first for the first dataset, and the second for the second dataset:
+
+```
+$ bwtool agg -starts 3:3 r0.bed main.bigWig,second.bigWig /dev/stdout
+-3	6.000000	7.000000
+-2	6.000000	5.000000
+-1	0.000000	1.000000
+1	2.000000	2.000000
+2	3.000000	3.000000
+3	3.000000	3.000000
+```
