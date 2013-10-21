@@ -222,3 +222,41 @@ $ bwtool agg 3:3 agg2.bed main.bigWig /dev/stdout
 3	5.500000
 ```
 
+### Clustering
+
+If you look at the following example:
+
+![](http://cromatina.crg.eu/bwtool/agg_clust1.png)
+
+it can be seen that the bed regions fall into two groups: ones that roughly contain a peak (R1, R4, R6), and those that contain a valley (R2, R3, possibly R5).  bwtool is able to cluster regions using a basic **k-means** algorithm, with the limitation that the data from the regions (the recalculated coordinates based on the regions and the left:right specification) **not contain missing data**.  These regions will be thrown out of the algorithm, and not used for further aggregation.  Thus it can be said that R5 will be thrown out.  If two or more clusters are desired, as in this case, the **-cluster** option is used.
+
+```
+$ bwtool agg 3:3 agg_clust1.bed main.bigWig /dev/stdout -cluster=2
+-3	3.000000	5.500000
+-2	4.000000	5.500000
+-1	7.333333	1.500000
+1	5.000000	2.500000
+2	3.666667	4.000000
+3	2.666667	4.500000
+```
+
+It's plain to see that the first column of the output has a low-high-low profile and the second column has an high-low-high profile.  To confirm the clusters are the ones we expect (also expecting R5 to be thrown out), we can just run aggregate twice with two separate beds:
+
+```
+$ egrep "R1|R4|R6" agg_clust1.bed > tmp.bed
+$ bwtool agg 3:3 tmp.bed main.bigWig /dev/stdout
+-3	3.000000
+-2	4.000000
+-1	7.333333
+1	5.000000
+2	3.666667
+3	2.666667
+$ egrep "R2|R3" agg_clust1.bed > tmp.bed
+$ bwtool agg 3:3 tmp.bed main.bigWig /dev/stdout
+-3	5.500000
+-2	5.500000
+-1	1.500000
+1	2.500000
+2	4.000000
+3	4.500000
+```
