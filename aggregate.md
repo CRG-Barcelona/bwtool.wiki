@@ -82,7 +82,7 @@ chr	9	19	R2
 chr	28	35	R3
 ```
 
-respectively.  Aggregate will align the regions on their centers by default (below left), but also possible is to align the data on the start coordinates (below center) using the the -starts option, or on the end coordinates using the -ends option (below right).  
+respectively.  Aggregate will align the regions on their centers by default (below left), but also possible is to align the data on the start coordinates (below center) using the the **-starts** option, or on the end coordinates using the **-ends** option (below right).  
 
 ![](http://cromatina.crg.eu/bwtool/agg2.png)
 
