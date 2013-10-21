@@ -15,11 +15,8 @@ where:
 options:
    -starts          use starts of bed regions as opposed to the middles
    -ends            use ends of bed regions as opposed to the middles
-   -nozero          skip zero in the output i.e. -3,-2,-1,1,2,3,
-                    this has the effect of the limits being
-                    -size to size instead of -size to (size-1)
    -firstbase       in this case the zero base is used so output
-                    has 2*size+1 lines (incompatible with -nozero)
+                    has left+right+1 lines
    -expanded        output medians and standard deviations instead of just
                     averages
    -cluster=k       cluster with k-means with given parameter (2-10 are best)
@@ -34,5 +31,79 @@ options:
 ```
 
 ## Examples
-***
-asf
+Suppose we have the following data in a bigWig (main.bigWig, blue graph) and a bed (agg1.bed, red regions):
+
+![](http://cromatina.crg.eu/bwtool/agg1.png)
+
+The files (wig and bed) would look like:
+
+```
+variableStep chrom=chr span=1
+1	1.0
+2	2.0
+3	5.0
+4	6.0
+5	5.0
+6	3.0
+7	3.0
+8	5.0
+9	5.0
+10	5.0
+11	6.0
+12	6.0
+13	0.0
+14	2.0
+15	3.0
+16	3.0
+17	10.0
+18	4.0
+19	4.0
+20	2.0
+21	2.0
+22	2.0
+23	1.0
+variableStep chrom=chr span=1
+28	2.0
+29	3.0
+30	4.0
+31	6.0
+32	6.0
+33	4.0
+34	4.0
+35	4.0
+36	2.0
+```
+
+and
+
+```
+chr	0	4	R1
+chr	9	19	R2
+chr	28	35	R3
+```
+
+respectively.  Aggregate will align the regions on their centers by default (below left), but also possible is to align the data on the start coordinates (below center) using the the -starts option, or on the end coordinates using the -ends option (below right).  
+
+![](http://cromatina.crg.eu/bwtool/agg2.png)
+
+As you can see, the size of the region is unimportant.  What is important is how they are aligned and the size of the **left:right** aggregate specification.  In the case the size of the bed region is odd, the center of the region is taken as the floor() of the calculated midpoint coordinate. In this way, the alignment is always between bases.  In a simple case, one could ask for the 3 bases left and right of each of these centerings as follows:
+
+| Region/Values | Left | Right | Left (-starts) | Right (-starts) | Left (-ends) | Right (-ends) |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1 bases | -1,1,2 | 3,4,5 | -3,-2,-1 | 1,2,3 | 2,3,4 | 5,6,7 |
+| R1 vals  | NA,1.0,2.0 | 5.0,6.0,5.0 | NA,NA,NA | 1.0,2.0,5.0 | 2.0,5.0,6.0 | 5.0,3.0,3.0 |
+| R2 bases | 12,13,14 | 15,16,17 | 6,7,8 | 9,10,11 | 17,18,19 | 20,21,22 |
+| R2 vals  | 6.0,0.0,2.0 | 3.0,3.0,10.0 | 3.0,5.0,5.0 | 5.0,6.0,6.0 | 10.0,4.0,4.0 | 2.0,2.0,2.0 |
+| R3 bases | 29,30,31 | 32,33,34 | 26,27,28 | 29,30,31 | 33,34,35 | 36,37,38 |
+| R3 vals  | 3.0,4.0,6.0 | 6.0,4.0,4.0 | NA,NA,2.0 | 3.0,4.0,6.0 | 4.0,4.0,4.0 | 2.0,NA,NA |
+
+The aggregate calculation at its most basic, does an averaging.  In this case, when running with each type of alignment:
+
+| Alignment | Base from center | Calculation | Result |
+| --- | --- | --- | --- |
+| *default* | -3 | (6.0 + 3.0) ÷ 2 | 4.5 |
+| *default* | -2 | (1.0 + 0.0 + 4.0) ÷ 3 | 1.66667 |
+| *default* | -1 | (2.0 + 2.0 + 6.0) ÷ 3 | 3.33333 |
+| *default* |  1 | (5.0 + 3.0 + 6.0) ÷ 3 | 4.66667 |
+| *default* |  2 | (6.0 + 3.0 + 4.0) ÷ 3 | 4.33333 |
+| *default* |  3 | (5.0 + 10.0 + 4.0) ÷ 3 | 6.33333 |
