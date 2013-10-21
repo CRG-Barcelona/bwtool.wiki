@@ -166,3 +166,21 @@ $ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -ends -firstbase
 2	2.500000
 3	3.000000
 ```
+
+**-expanded** prints three additional columns to the output.  These are:
+
+1. Median.
+2. Standard deviation.
+3. Size (number of values used).
+
+For example:
+
+```
+$ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -expanded
+-3	4.500000	4.500000	1.500000	2
+-2	1.666667	1.000000	1.699673	3
+-1	3.333333	2.000000	1.885618	3
+1	4.666667	5.000000	1.247219	3
+2	4.333333	4.000000	1.247219	3
+3	6.333333	5.000000	2.624669	3
+```
