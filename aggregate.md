@@ -27,7 +27,6 @@ options:
                     output "long form" where each line is just the position
                     and one of the values and the first column is the name of
                     the file.
-   -verbose=n       output some progress info every n regions loaded
 ```
 
 ## Examples
@@ -183,4 +182,40 @@ $ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -expanded
 1	4.666667	5.000000	1.247219	3
 2	4.333333	4.000000	1.247219	3
 3	6.333333	5.000000	2.624669	3
+```
+
+Before moving on to more advanced usage of the aggregate program, it's important to mention that when using **BED6-formatted** regions, i.e. stranded, in the regions that are minus strand, the data is reversed.  In the example, we now have a new region R4 on the minus strand:
+
+![](http://cromatina.crg.eu/bwtool/agg3.png)
+
+with an updated bed file looking like:
+
+```
+chr	0	4	R1	0	+
+chr	9	19	R2	0	+
+chr	28	35	R3	0	+
+chr	13	22	R4	0	-
+```
+
+This means that the coordinates **are** (??) and the updated calculations are:
+
+| Base from center | Calculation | Result |
+| --- | --- | --- |
+| -3 | (6.0 + 3.0 + 2.0) ÷ 3 | 3.66667 |
+| -2 | (1.0 + 0.0 + 4.0 + 4.0) ÷ 4 | 2.25 |
+| -1 | (2.0 + 2.0 + 6.0 + 4.0) ÷ 4 | 3.5 |
+|  1 | (5.0 + 3.0 + 6.0 + 10.0) ÷ 4 | 6.0 |
+|  2 | (6.0 + 3.0 + 4.0 + 3.0) ÷ 4 | 4.0 |
+|  3 | (5.0 + 10.0 + 4.0 + 3.0) ÷ 4 | 5.5 |
+
+which is what results when running bwtoool:
+
+```
+$ bwtool agg 3:3 agg2.bed main.bigWig /dev/stdout
+-3	3.666667
+-2	2.250000
+-1	3.500000
+1	6.000000
+2	4.000000
+3	5.500000
 ```
