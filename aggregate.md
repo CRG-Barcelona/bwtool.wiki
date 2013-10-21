@@ -228,7 +228,7 @@ If you look at the following example:
 
 ![](http://cromatina.crg.eu/bwtool/agg_clust1.png)
 
-it can be seen that the bed regions fall into two groups: ones that roughly contain a peak (R1, R4, R6), and those that contain a valley (R2, R3, possibly R5).  bwtool is able to cluster regions using a basic **k-means** algorithm, with the limitation that the data from the regions (the recalculated coordinates based on the regions and the left:right specification) **not contain missing data**.  These regions will be thrown out of the algorithm, and not used for further aggregation.  Thus it can be said that R5 will be thrown out.  If two or more clusters are desired, as in this case, the **-cluster** option is used.
+it can be seen that the bed regions fall into two groups: ones that roughly contain a peak (R1, R4, R6), and those that contain a valley (R2, R3, possibly R5).  bwtool is able to cluster regions using a basic **k-means** algorithm, with the limitation that the data from the regions (the aggregated regions, not the orignal regions) **not contain missing data**.  Regions with missing data will be thrown out of the algorithm, and not used for further aggregation.  So in this example: R5.  If two or more clusters are desired, as in this case, the **-cluster** option is used.
 
 ```
 $ bwtool agg 3:3 agg_clust1.bed main.bigWig /dev/stdout -cluster=2
@@ -260,3 +260,17 @@ $ bwtool agg 3:3 tmp.bed main.bigWig /dev/stdout
 2	4.000000
 3	4.500000
 ```
+
+To further confirm the clusters are correct, the **-cluster-sets** option can be used.  This will report which cluster each region is assigned to in a file, formatted in the following tripartite way: <original bed region><cluster assignment><aggregated region>.  This looks like:
+
+```
+$ bwtool agg 3:3 agg_clust1.bed main.bigWig /dev/null -cluster=2 -cluster-sets=/dev/stdout
+chr	21	25	R5	0	+	-1	chr	20	26	R5	0	+
+chr	27	35	R6	0	-	0	chr	28	34	R6	0	-
+chr	2	6	R1	0	+	0	chr	1	7	R1	0	+
+chr	14	21	R4	0	+	0	chr	14	20	R4	0	+
+chr	4	8	R2	0	-	1	chr	3	9	R2	0	-
+chr	11	15	R3	0	+	1	chr	10	16	R3	0	+
+```
+
+Perhaps not very intuitively, the clusters are numbered from 0 to *n-1* and not from 1 to *n*.  Regions in the -1 cluster are the ones thrown out.  
