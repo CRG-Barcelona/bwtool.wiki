@@ -243,7 +243,7 @@ $ bwtool agg 3:3 agg_clust1.bed main.bigWig /dev/stdout -cluster=2
 It's plain to see that the first column of the output has a low-high-low profile and the second column has an high-low-high profile.  To confirm the clusters are the ones we expect (also expecting R5 to be thrown out), we can just run aggregate twice with two separate beds:
 
 ```
-$ egrep "R1|R4|R6" agg_clust1.bed > tmp.bed
+$ egrep "R1|R4|R6" agg_clust1.bed > agg_clust1_c1.bed
 $ bwtool agg 3:3 tmp.bed main.bigWig /dev/stdout
 -3	3.000000
 -2	4.000000
@@ -251,7 +251,7 @@ $ bwtool agg 3:3 tmp.bed main.bigWig /dev/stdout
 1	5.000000
 2	3.666667
 3	2.666667
-$ egrep "R2|R3" agg_clust1.bed > tmp.bed
+$ egrep "R2|R3" agg_clust1.bed > agg_clust1_c2.bed
 $ bwtool agg 3:3 tmp.bed main.bigWig /dev/stdout
 -3	5.500000
 -2	5.500000
@@ -277,4 +277,26 @@ Perhaps not very intuitively, the clusters are numbered from 0 to *n-1* and not 
 
 ### Long-form and multiple aggregation
 
-Up until now, the 
+Up until now, the examples have been using one bed and one bigWig.  But it's possible to use multiple bigWigs or multiple beds in the same aggregation.  In the clustering example above, we made two files: agg_clust1_c1.bed and agg_clust1_c2.bed by grepping the particular regions we wanted in order to reconstitute the clusters.  Using both files in the same aggregation will result in a column for the first bed, and a column for the second bed, in the same order given in the command:
+
+```
+$ bwtool agg 3:3 agg_clust1_c1.bed,agg_clust1_c2.bed main.bigWig /dev/stdout
+-3	3.000000	5.500000
+-2	4.000000	5.500000
+-1	7.333333	1.500000
+1	5.000000	2.500000
+2	3.666667	4.000000
+3	2.666667	4.500000
+```
+
+Using **-expanded** will result in four columns for each file:
+
+```
+$ bwtool agg 3:3 agg_clust1_c1.bed,agg_clust1_c2.bed main.bigWig /dev/stdout -expanded
+-3	3.000000	3.000000	0.816497	3	5.500000	5.500000	0.500000	2
+-2	4.000000	4.000000	0.816497	3	5.500000	5.500000	0.500000	2
+-1	7.333333	6.000000	1.885618	3	1.500000	1.500000	1.500000	2
+1	5.000000	5.000000	0.816497	3	2.500000	2.500000	0.500000	2
+2	3.666667	4.000000	0.471405	3	4.000000	4.000000	1.000000	2
+3	2.666667	3.000000	0.471405	3	4.500000	4.500000	1.500000	2
+```
