@@ -107,3 +107,41 @@ The aggregate calculation at its most basic, does an averaging.  In this case, w
 | *default* |  1 | (5.0 + 3.0 + 6.0) ÷ 3 | 4.66667 |
 | *default* |  2 | (6.0 + 3.0 + 4.0) ÷ 3 | 4.33333 |
 | *default* |  3 | (5.0 + 10.0 + 4.0) ÷ 3 | 6.33333 |
+| -starts   | -3 | 3.0 ÷ 1 | 3.0 |
+| -starts   | -2 | 5.0 ÷ 1 | 5.0 |
+| -starts   | -1 | (2.0 + 5.0) ÷ 2 | 3.5 |
+| -starts   |  1 | (1.0 + 5.0 + 3.0) ÷ 3 | 3.0 |
+| -starts   |  2 | (2.0 + 6.0 + 4.0) ÷ 3 | 4.0 |
+| -starts   |  3 | (5.0 + 6.0 + 6.0) ÷ 3 | 5.66667 |
+| -ends   | -3 | (2.0 + 10.0 + 4.0) ÷ 3 | 5.33333 |
+| -ends   | -2 | (5.0 + 4.0 + 4.0) ÷ 3 | 4.33333 |
+| -ends   | -1 | (6.0 + 4.0 + 4.0) ÷ 3 | 4.66667 |
+| -ends   |  1 | (5.0 + 2.0 + 2.0) ÷ 3 | 3.0 |
+| -ends   |  2 | (3.0 + 2.0) ÷ 2 | 2.5 |
+| -ends   |  3 | (3.0 + 2.0) ÷ 2 | 2.5 |
+
+After running the program, we get:
+
+```
+$ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout
+-3	4.500000
+-2	1.666667
+-1	3.333333
+1	4.666667
+2	4.333333
+3	6.333333
+bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -starts
+-3	3.000000
+-2	5.000000
+-1	3.500000
+1	3.000000
+2	4.000000
+3	5.666667
+$ bwtool agg 3:3 agg1.bed main.bigWig /dev/stdout -ends
+-3	5.333333
+-2	4.333333
+-1	4.666667
+1	3.000000
+2	2.500000
+3	2.500000
+```
