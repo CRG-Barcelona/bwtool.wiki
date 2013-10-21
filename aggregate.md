@@ -202,10 +202,10 @@ This means that the coordinates **are** (??) and the updated calculations are:
 | Base from center | Calculation | Result |
 | --- | --- | --- |
 | -3 | (6.0 + 3.0 + 2.0) ÷ 3 | 3.66667 |
-| -2 | (1.0 + 0.0 + 4.0 + 4.0) ÷ 4 | 2.25 |
+| -2 | (1.0 + 0.0 + 4.0 + 2.0) ÷ 4 | 1.75 |
 | -1 | (2.0 + 2.0 + 6.0 + 4.0) ÷ 4 | 3.5 |
-|  1 | (5.0 + 3.0 + 6.0 + 10.0) ÷ 4 | 6.0 |
-|  2 | (6.0 + 3.0 + 4.0 + 3.0) ÷ 4 | 4.0 |
+|  1 | (5.0 + 3.0 + 6.0 + 4.0) ÷ 4 | 4.5 |
+|  2 | (6.0 + 3.0 + 4.0 + 10.0) ÷ 4 | 5.75 |
 |  3 | (5.0 + 10.0 + 4.0 + 3.0) ÷ 4 | 5.5 |
 
 which is what results when running bwtoool:
@@ -213,9 +213,9 @@ which is what results when running bwtoool:
 ```
 $ bwtool agg 3:3 agg2.bed main.bigWig /dev/stdout
 -3	3.666667
--2	2.250000
+-2	1.750000
 -1	3.500000
-1	6.000000
-2	4.000000
+1	4.500000
+2	5.750000
 3	5.500000
 ```
