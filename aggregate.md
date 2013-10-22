@@ -453,5 +453,5 @@ second.bigWig	orange_sig
 the above output can be exactly replicated using the following, shorter, command:
 
 ```
-bwtool agg 3:3 beds.lst bigwigs.lst /dev/stdout
+$ bwtool agg 3:3 beds.lst bigwigs.lst /dev/stdout
 ```
