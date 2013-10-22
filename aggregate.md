@@ -364,3 +364,75 @@ $ bwtool agg -starts 3:3 r0.bed main.bigWig,second.bigWig /dev/stdout
 2	3.000000	3.000000
 3	3.000000	3.000000
 ```
+
+Now we'll add another bed with two regions, in order to demonstrate two beds with two bigWigs.  The yellow regions below:
+
+![](http://cromatina.crg.eu/bwtool/two_bw2.png)
+
+are defined by the following (yellow.bed):
+
+```
+chr	2	6	R1
+chr	28	32	R2
+```
+
+Combining two or more beds and two or more bigWigs automatically changes the output format slightly to that known as **long form**, as demonstrated:
+
+```
+$ bwtool agg 3:3 r0.bed,yellow.bed main.bigWig,second.bigWig /dev/stdout
+r0.bed	main.bigWig	-3	2.000000
+r0.bed	second.bigWig	-3	2.000000
+yellow.bed	main.bigWig	-3	2.000000
+yellow.bed	second.bigWig	-3	2.000000
+r0.bed	main.bigWig	-2	3.000000
+r0.bed	second.bigWig	-2	3.000000
+yellow.bed	main.bigWig	-2	4.000000
+yellow.bed	second.bigWig	-2	3.000000
+r0.bed	main.bigWig	-1	3.000000
+r0.bed	second.bigWig	-1	3.000000
+yellow.bed	main.bigWig	-1	5.000000
+yellow.bed	second.bigWig	-1	4.000000
+r0.bed	main.bigWig	1	10.000000
+r0.bed	second.bigWig	1	4.000000
+yellow.bed	main.bigWig	1	5.500000
+yellow.bed	second.bigWig	1	4.000000
+r0.bed	main.bigWig	2	4.000000
+r0.bed	second.bigWig	2	4.000000
+yellow.bed	main.bigWig	2	4.500000
+yellow.bed	second.bigWig	2	2.500000
+r0.bed	main.bigWig	3	4.000000
+r0.bed	second.bigWig	3	4.000000
+yellow.bed	main.bigWig	3	3.500000
+yellow.bed	second.bigWig	3	2.500000
+```
+
+Because two beds and two bigWigs would require 4 output columns, a more explicit way of outputting is to only have one position column and one aggregate result column and instead expand vertically.  By default, the filenames are used as labels, but they may also be set using the **-long-form** option like:
+
+```
+$ bwtool agg 3:3 r0.bed,yellow.bed main.bigWig,second.bigWig /dev/stdout -long-form=red_bed,yellow_bed,blue_sig,orange_sig
+red_bed	blue_sig	-3	2.000000
+red_bed	orange_sig	-3	2.000000
+yellow_bed	blue_sig	-3	2.000000
+yellow_bed	orange_sig	-3	2.000000
+red_bed	blue_sig	-2	3.000000
+red_bed	orange_sig	-2	3.000000
+yellow_bed	blue_sig	-2	4.000000
+yellow_bed	orange_sig	-2	3.000000
+red_bed	blue_sig	-1	3.000000
+red_bed	orange_sig	-1	3.000000
+yellow_bed	blue_sig	-1	5.000000
+yellow_bed	orange_sig	-1	4.000000
+red_bed	blue_sig	1	10.000000
+red_bed	orange_sig	1	4.000000
+yellow_bed	blue_sig	1	5.500000
+yellow_bed	orange_sig	1	4.000000
+red_bed	blue_sig	2	4.000000
+red_bed	orange_sig	2	4.000000
+yellow_bed	blue_sig	2	4.500000
+yellow_bed	orange_sig	2	2.500000
+red_bed	blue_sig	3	4.000000
+red_bed	orange_sig	3	4.000000
+yellow_bed	blue_sig	3	3.500000
+yellow_bed	orange_sig	3	2.500000
+```
+
