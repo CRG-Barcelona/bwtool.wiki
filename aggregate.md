@@ -436,3 +436,22 @@ yellow_bed	blue_sig	3	3.500000
 yellow_bed	orange_sig	3	2.500000
 ```
 
+Using multiple beds, multiple bigWigs, -long-form with labels, etc all together can make for some very long commands.  A good way to tidy this up is to make files listing the beds and the bigWigs, which incidentally can also hold the labeling information.  Making the two files beds.lst:
+
+```
+r0.bed	red_bed
+yellow.bed	yellow_bed
+```
+
+and bigwigs.lst:
+
+```
+main.bigWig	blue_sig
+second.bigWig	orange_sig
+```
+
+the above output can be exactly replicated using the following, shorter, command:
+
+```
+bwtool agg 3:3 beds.lst bigwigs.lst /dev/stdout
+```
