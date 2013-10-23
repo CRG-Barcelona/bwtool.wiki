@@ -29,11 +29,11 @@ Using the same example from the [aggregate](aggregate) page:
 we can first get the summary of each 10 bp: 1-10, 11-20, 21-30, and 31-36 (6 bp in this case).  For this demonstration we'll use the **-header** option, but often times this option isn't necessary, especially if there is any post-processing of the summary:
 
 ```
-$ bwtool summary 10 main.bigWig /dev/stdout -header
-#chrom	start	end	size	num_data	min	max	mean	median
-chr	0	10	10	10	1.00	6.00	4.00	5.00
-chr	10	20	10	10	0.00	10.00	4.00	3.50
-chr	20	30	10	6	1.00	4.00	2.33	2.00
-chr	30	36	6	6	2.00	6.00	4.33	4.00
+$ bwtool summary agg1.bed main.bigWig /dev/stdout -header -with-sum 
+#chrom	start	end	size	num_data	min	max	mean	median	sum
+chr	0	4	4	4	1.00	6.00	3.50	3.50	14.00
+chr	9	19	10	10	0.00	10.00	4.30	4.00	43.00
+chr	28	35	7	7	3.00	6.00	4.43	4.00	31.00
 ```
 
+Everything should be relatively self-explanatory here, although perhaps it's worth mentioning that sometimes these examples switch between referring to bases as 1-10 and 0-10.  This is because BED format uses half-open zero-based intervals while WIG format uses 1-based.  The former is convenient in terms of calculating the size of a region, while the latter is easier when drawing pictures. 
