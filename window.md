@@ -105,10 +105,20 @@ chr	27	32	2,3,4,6,6
 chr	30	35	6,6,4,4,4
 ```
 
-has trimmed things down quite a bit.  At this point, one thing left that may seem convenient is to change coordinates to something that reflects what the window is boiling down to.  If the idea is to pipe the data from the window into something that averages it, and then make a new bedGraph based on the average, then having:
+has trimmed things down quite a bit.  At this point, one thing left that may seem convenient is to change coordinates to something that reflects what the window is boiling down to.  If the idea is to pipe the data from the window into something that averages it, and then make a new bedGraph based on the average, using for example a small awk program (window_ave.awk):
+
+```awk
+BEGIN{OFS="\t"}
+{
+   split($4,av,",");
+   sum=0;
+   for(i=0;i<5;i++) sum=sum+av[i];
+   print $1,$2,$3,sum/5;
+}
+```
 
 ```
-$ bwtool window 5 main.bigWig  -skip-NA -step=3 -decimals=0 | awk 'BEGIN{OFS="\t"}{split($4,av,",");sum=0; for(i=0;i<5;i++)sum=sum+av[i];print $1,$2,$3,sum/5;}'
+$ bwtool window 5 main.bigWig  -skip-NA -step=3 -decimals=0 | awk -f window_ave.awk
 chr	0	5	2.8
 chr	3	8	3.4
 chr	6	11	3.6
@@ -123,7 +133,7 @@ chr	30	35	4
 is not the answer, because overlapping intervals are not allowed in the bedGraph format.  The **-center** option helps with this problem:
 
 ```
-$ bwtool window 5 main.bigWig -skip-NA -step=3 -decimals=0 -center | awk 'BEGIN{OFS="\t"}{split($4,av,","); sum=0; for(i=0;i<5;i++)sum=sum+av[i]; print $1, $2, $3, sum/5;}'
+$ bwtool window 5 main.bigWig -skip-NA -step=3 -decimals=0 -center | awk -f window_ave.awk
 chr	1	4	2.8
 chr	4	7	3.4
 chr	7	10	3.6
