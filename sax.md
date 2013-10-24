@@ -1,3 +1,5 @@
+The **sax** program runs a discretization algorithm on bigWig data.  In converts data from being a real-valued signal into being a character.  The number of characters possible to use are between 2 and 20.  Which character substituting a value depends on the overall distribution of the data.  The point of doing this at all is to then *potentially* use methods and algorithms designed for DNA or protein sequence.  I say potentially, because this is a very rough method, and proper motif-finding needs things like substitution matrices based on evolutionary models etc... and this doesn't really help with that.  It just makes a conversion, for better or worse.
+
 Usage for sax:
 
 ```
