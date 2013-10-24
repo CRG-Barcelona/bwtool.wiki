@@ -90,7 +90,7 @@ chr	30	35	6.00,6.00,4.00,4.00,4.00
 chr	31	36	6.00,4.00,4.00,4.00,2.00
 ```
 
-It should also be mentioned that the output of this function can be **severely large**.  Think for a minute whether you have the space to store 1000 bp windows every base, uncompressed, for a genome-wide bigWig.  You might not. The best case is that this is immediately piped into something else, which promptly does a calculation of some sort.  Otherwise, this is a good time to limit decimal places and perhaps use the **-step** option to not go base-by-base, but instead make jumps of a specified amount.  For example:
+It should also be mentioned that the output of the window program can be **severely large**.  Think for a minute whether you have the space to store 1000 bp windows every base, with 4 decimal precision, uncompressed, for a genome-wide bigWig.  You might not. The best case is that this is immediately piped into something else, which promptly does a calculation of some sort.  Otherwise, this is a good time to limit decimal places and perhaps use the **-step** option to not go base-by-base, but instead make jumps of a specified amount.  For example:
 
 ```
 $ bwtool window 5 main.bigWig -skip-NA -decimals=0 -step=3
