@@ -8,6 +8,7 @@ bwtool is a command-line utility for bigWig files.  bigWigs are an indexed and c
 | matrix | [chromgraph](chromgraph) | lift |
 | paste | find | remove | 
 | random | [summary](summary) | shift | 
+| [sax](sax) | |
 | window | | |
 
 ## Installation
