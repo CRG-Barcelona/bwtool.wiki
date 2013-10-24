@@ -60,7 +60,7 @@ chr	30	35	6.00,6.00,4.00,4.00,4.00
 chr	31	36	6.00,4.00,4.00,4.00,2.00
 ```
 
-But maybe those NAs are not desired.  In this case, use **-skip-NA**:
+But maybe those NAs are not desired.  To simplify things downstream, you can use **-fill=value**, or **-skip-NA**:
 
 ```
 $ bwtool window 5 main.bigWig -skip-NA
