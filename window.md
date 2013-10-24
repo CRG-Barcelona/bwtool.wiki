@@ -2,7 +2,7 @@ The window program extracts data as tiled windows, in an easy-to-see way.
 
 The usage:
 
-```
+```text
 bwtool window - slide a window across the bigWig and at each step print data
    in a format like:
 
