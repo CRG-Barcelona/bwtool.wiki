@@ -117,6 +117,8 @@ BEGIN{OFS="\t"}
 }
 ```
 
+then:
+
 ```
 $ bwtool window 5 main.bigWig  -skip-NA -step=3 -decimals=0 | awk -f window_ave.awk
 chr	0	5	2.8
