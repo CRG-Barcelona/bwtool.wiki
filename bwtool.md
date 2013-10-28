@@ -1,6 +1,7 @@
 bwtool is a command-line utility for bigWig files.  bigWigs are an indexed and compressed form of wig file, a somewhat standard format for storing genome-wide real-valued signal data.  Much of the ENCODE processed data is in this form, and it is appearing more often in GEO as well.  The purpose of bwtool is to make these files more useful by providing some convenient functions.
 
 ## Programs
+bwtool's functionality is subdivided into subprograms that roughly fall into three categories: data extraction, analysis, and data modification, although e.g. in the case of the matrix program or the sax program, the boundary between data extraction and analysis isn't very strong.  The data modification programs all have the behavior that a bigWig is inputted and a new bigWig is outputted.  
 
 | Data Extraction | Analysis | Data modification | 
 | --- | --- | --- |
