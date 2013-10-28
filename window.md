@@ -18,6 +18,7 @@ options:
                    line (if step < size)
 ```
 
+## Examples
 Using the same example from the [aggregate](aggregate) page:
  
 ![](http://cromatina.crg.eu/bwtool/agg1.png)
