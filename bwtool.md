@@ -5,10 +5,10 @@ bwtool's functionality is subdivided into subprograms that roughly fall into thr
 
 | Data Extraction | Analysis | Data modification | 
 | --- | --- | --- |
-| extract | [aggregate](aggregate) | fill |
+| extract | [aggregate](aggregate) | [fill](fill) |
 | matrix | [chromgraph](chromgraph) | lift |
-| paste | distribution | remove | 
-| random | find | shift | 
+| paste | distribution | [remove](remove) | 
+| random | find | [shift](shift) | 
 | [sax](sax) | [summary](summary) |
 | [window](window) | | |
 
