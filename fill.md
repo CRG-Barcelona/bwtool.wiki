@@ -74,3 +74,6 @@ chr	33	34	4
 chr	34	35	4
 chr	35	36	2
 ```
+
+## Issues
+It's known already that negative values cannot be used to fill the bigWig.  [See the issues page](https://github.com/andypohl/bwtool/issues/15).
