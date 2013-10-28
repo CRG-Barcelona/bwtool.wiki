@@ -32,7 +32,7 @@ max: 10.000000
 std: 2.016065
 ```
 
-Running **bwtool fill** with some value will cover the missing 4 bases:
+Running **bwtool fill** with zero will cover the missing 4 bases:
 
 ```
 $ bwtool fill 0 main.bigWig filled.bigWig -wigtype=bg
