@@ -106,19 +106,7 @@ chr	27	32	2,3,4,6,6
 chr	30	35	6,6,4,4,4
 ```
 
-has trimmed things down quite a bit.  At this point, one thing left that may seem convenient is to change coordinates to something that reflects what the window is boiling down to.  If the idea is to pipe the data from the window into something that averages it, and then make a new bedGraph based on the average, using for example a small awk program (window_ave.awk):
-
-```awk
-BEGIN{OFS="\t"}
-{
-   split($4,av,",");
-   sum=0;
-   for(i=0;i<5;i++) sum=sum+av[i];
-   print $1,$2,$3,sum/5;
-}
-```
-
-then:
+has trimmed things down quite a bit.  At this point, one thing left that may seem convenient is to change coordinates to something that reflects what the window is boiling down to.  If the idea is to pipe the data from the window into something that averages it, and then make a new bedGraph based on the average, using for example a small awk program ([window_ave.awk](https://gist.github.com/andypohl/7223563)):
 
 ```
 $ bwtool window 5 main.bigWig  -skip-NA -step=3 -decimals=0 | awk -f window_ave.awk
