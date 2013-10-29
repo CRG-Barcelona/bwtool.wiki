@@ -12,6 +12,45 @@ The typical example:
 
 ![](http://cromatina.crg.eu/bwtool/main.png)
 
+with the data being:
+
+```
+variableStep chrom=chr span=1
+1	1
+2	2
+3	5
+4	6
+5	5
+6	3
+7	3
+8	5
+9	5
+10	5
+11	6
+12	6
+13	0
+14	2
+15	3
+16	3
+17	10
+18	4
+19	4
+20	2
+21	2
+22	2
+23	1
+variableStep chrom=chr span=1
+28	2
+29	3
+30	4
+31	6
+32	6
+33	4
+34	4
+35	4
+36	2
+```
+
 We can shift it all upstream 10 bases:
 
 ```
@@ -41,4 +80,35 @@ variableStep chrom=chr span=1
 24	4
 25	4
 26	2
+```
+
+And we can shift it the other way as well:
+
+```
+$ bwtool shift 10 main.bigWig shifted.bigWig -wigtype=var
+$ bigWigToWig shifted.bigWig /dev/stdout
+variableStep chrom=chr span=1
+11	1
+12	2
+13	5
+14	6
+15	5
+16	3
+17	3
+18	5
+19	5
+20	5
+21	6
+22	6
+23	0
+24	2
+25	3
+26	3
+27	10
+28	4
+29	4
+30	2
+31	2
+32	2
+33	1
 ```
