@@ -47,3 +47,32 @@ $ bwtool dist main.bigWig /dev/stdout -regions=agg1.bed
 9	0
 10	1
 ```
+
+Now suppose it's the same data, but divided by 10:
+
+![](http://cromatina.crg.eu/bwtool/div10.png)
+
+The distribution is not very informative, using the default behavior of the program:
+
+```
+$ bwtool dist div10.bigWig /dev/stdout
+0	31
+1	1
+```
+
+Using the **-mult** option helps in this case, and we can essentially reconstruct the original distribution:
+
+```
+$ bwtool dist div10.bigWig /dev/stdout -mult=10
+0	1
+1	2
+2	7
+3	5
+4	6
+5	5
+6	5
+7	0
+8	0
+9	0
+10	1
+```
