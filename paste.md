@@ -1,0 +1,1 @@
+The **paste** program is a way to extract data, base by base, from multiple bigWigs simultaneously.  
