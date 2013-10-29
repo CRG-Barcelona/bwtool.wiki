@@ -46,3 +46,24 @@ fixedStep chrom=chr start=30 step=1 span=1
 4
 ```
 
+To demonstrate the masking capability, we can use the bed file, again from the [aggregate](aggregate) example.  
+
+```
+$ bwtool remove mask agg1.bed main.bigWig removed.bigWig
+$ bigWigToWig removed.bigWig /dev/stdout
+fixedStep chrom=chr start=5 step=1 span=1
+5
+3
+3
+5
+5
+fixedStep chrom=chr start=20 step=1 span=1
+2
+2
+2
+1
+fixedStep chrom=chr start=28 step=1 span=1
+2
+fixedStep chrom=chr start=36 step=1 span=1
+2
+```
