@@ -46,7 +46,7 @@ fixedStep chrom=chr start=30 step=1 span=1
 4
 ```
 
-To demonstrate the masking capability, we can use the bed file, again from the [aggregate](aggregate) example.  
+To demonstrate the masking capability, we can use the bed file seen above in the picture, again from the [aggregate](aggregate) example.  
 
 ```
 $ bwtool remove mask agg1.bed main.bigWig removed.bigWig
