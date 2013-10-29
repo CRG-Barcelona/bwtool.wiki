@@ -8,3 +8,42 @@ usage:
 options:
      -mult=m      multiply data by a number so the range is altered
 ```
+
+## Examples
+The example from [aggregate](aggregate):
+
+![](http://cromatina.crg.eu/bwtool/agg1.png)
+
+If I want to get the basic count of each value:
+
+```
+$ bwtool dist main.bigWig /dev/stdout
+0	1
+1	2
+2	7
+3	5
+4	6
+5	5
+6	5
+7	0
+8	0
+9	0
+10	1
+```
+
+(Note that NAs are not counted).  I can also just count the data from the particular bed file (again see the [aggregate](aggregate) page for specifics):
+
+```
+$ bwtool dist main.bigWig /dev/stdout -regions=agg1.bed 
+0	1
+1	1
+2	2
+3	3
+4	6
+5	2
+6	5
+7	0
+8	0
+9	0
+10	1
+```
