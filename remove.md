@@ -1,4 +1,4 @@
-The **remove** program is slightly more complex than that of fill, which does the opposite operation.  This program allows several ways to numerically select data.  It should be noted that removal of data equal to a floating-point number is by nature a bit problematic.  [See an explanation here](http://floating-point-gui.de/errors/comparison/).  It's usually a lot more effective to select data using <, ≤, >, or ≥, than = or ≠.  The usage of **remove** is:
+The **remove** program is slightly more complex than that of [fill](fill), which does the opposite operation.  This program allows several ways to numerically select data.  It should be noted that removal of data equal to a floating-point number is by nature a bit problematic.  [See an explanation here](http://floating-point-gui.de/errors/comparison/).  It's usually a lot more effective to select data using <, ≤, >, or ≥, than = or ≠.  The usage of **remove** is:
 
 ```text
 usage:
