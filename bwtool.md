@@ -25,3 +25,7 @@ $ make
 $ sudo make install
 ```
 ## FAQ
+At the moment there aren't any questions.
+
+## Contact
+Please direct questions to [mailto:andy.pohl@crg.eu](Andy Pohl).
