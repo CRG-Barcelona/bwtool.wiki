@@ -67,3 +67,34 @@ fixedStep chrom=chr start=28 step=1 span=1
 fixedStep chrom=chr start=36 step=1 span=1
 2
 ```
+
+Finally, it's possible to remove the opposite of what we just removed, i.e. *keep* the bases covered by the bed regions by using the **-inverse** option like:
+
+```
+$ bwtool remove mask agg1.bed main.bigWig removed.bigWig -inverse
+$ bigWigToWig removed.bigWig /dev/stdout
+fixedStep chrom=chr start=1 step=1 span=1
+1
+2
+5
+6
+fixedStep chrom=chr start=10 step=1 span=1
+5
+6
+6
+0
+2
+3
+3
+10
+4
+4
+fixedStep chrom=chr start=29 step=1 span=1
+3
+4
+6
+6
+4
+4
+4
+```
