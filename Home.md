@@ -9,9 +9,11 @@ bwtool's functionality is subdivided into subprograms that roughly fall into thr
 | [extract](wiki/extract) | [aggregate](wiki/aggregate) | [fill](wiki/fill) |
 | [matrix](wiki/matrix) | [chromgraph](wiki/chromgraph) | [lift](wiki/lift) |
 | [paste](wiki/paste) | [distribution](wiki/distribution) | [remove](wiki/remove) | 
-| [random](wiki/random) | [find](wiki/find) | [shift](wiki/shift) | 
+| [random](wiki/random)\* | [find](wiki/find) | [shift](wiki/shift) | 
 | [sax](wiki/sax) | [summary](wiki/summary) |
 | [window](wiki/window) | | |
+
+\* available when linking to the GNU Scientific Library [(GSL)](http://www.gnu.org/software/gsl/).
 
 ## Installation
 Installing bwtool should just be a matter of a few commands, hopefully.  Required are [libpng](http://www.libpng.org/), libm, and [zlib](http://www.zlib.net/), all of which are included in modern linux distributions or Macs with the XCode command-line utilities installed.
