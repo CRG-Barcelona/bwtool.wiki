@@ -1,6 +1,6 @@
 Typing the command **bwtool** without parameters will result in the following screen:
 
-```
+```text
 bwtool - Data operations on bigWig files
 usage:
    bwtool command [additional command parameters]
