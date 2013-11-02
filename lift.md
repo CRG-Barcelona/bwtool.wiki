@@ -22,7 +22,7 @@ For this example, we'll start with a larger example than usual.  Inside the "Sta
 The Stanford Nucleosome track isn't available in the UCSC browser for the previous genome assembly (March 2006 hg18/NCBI36).  To convert the track's data to hg18 coordinates, we need the original bigWig and a liftOver chain file that describes the hg19 to hg18 alignment.  These files are available [here](http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeSydhNsome/wgEncodeSydhNsomeK562Sig.bigWig) and [here](http://hgdownload.cse.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg18.over.chain.gz) respectively.  To convert this data we use the command:
 
 ```
-$ time /users/GR/mb/apohl/bin/bwtool lift wgEncodeSydhNsomeK562Sig.bigWig hg19ToHg18.over.chain.gz wgEncodeSydhNsomeK562Sig.hg18.bigWig -bad=wgEncodeSydhNsomeK562Sig.unlifted.bed -decimals=1
+$ time bwtool lift wgEncodeSydhNsomeK562Sig.bigWig hg19ToHg18.over.chain.gz wgEncodeSydhNsomeK562Sig.hg18.bigWig -bad=wgEncodeSydhNsomeK562Sig.unlifted.bed -decimals=1
 
 real	152m51.541s
 user	149m31.624s
