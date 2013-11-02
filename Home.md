@@ -35,7 +35,9 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME CFLAGS=-I$HOME
 ```
 
 ## FAQ
-At the moment there aren't any questions.
+**Q:** *The program crashed with a "Segmentation fault" or "Abort" at some stage while it was running.  Why?*
+
+**A:** I try my best to test the programs thoroughly, but ultimately some bugs will always be there.  Usually my focus when testing bwtool is to see that the output is what I expect it to be when correctly-formatted input is given to the program in the correct way.  Anticipating all kinds of malformed input or incorrect usage of the program is a lot more difficult.
 
 ## Contact
 Please direct questions to [Andy Pohl](mailto:andy.pohl@crg.eu).
