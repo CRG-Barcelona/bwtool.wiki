@@ -18,10 +18,13 @@ bwtool's functionality is subdivided into subprograms that roughly fall into thr
 ## Installation
 Installing bwtool should just be a matter of a few commands, hopefully.  Required are [libpng](http://www.libpng.org/), libm, and [zlib](http://www.zlib.net/), all of which are included in modern linux distributions or Macs with the XCode command-line utilities installed.
 
-To install:
+To install bwtool, there are two options for obtaining the source code:
+1. Download an archive of a release from the [releases page](https://github.com/andypohl/bwtool/releases).
+2. Use git to directly clone the repository locally i.e. `$ git clone https://github.com/andypohl/bwtool.git`.
+
+Once the source archive is obtained, unpack/unzip it and do the following:
 
 ```
-$ git clone https://github.com/andypohl/bwtool.git
 $ cd bwtool/
 $ ./configure
 $ make
