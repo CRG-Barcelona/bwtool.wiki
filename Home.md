@@ -55,7 +55,7 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME CFLAGS=-I$HOME
 
 **Q:** *Why is it called "bwtool"?*
 
-**A:** Simply because it's a **tool** for **b**ig**W**ig files and follows the mold of interface set by [bedtools](https://code.google.com/p/bedtools/) or [samtools](http://samtools.sourceforge.net/).  Perhaps in retrospect, a little more creativity could have been put into the name because it could erroneously be thought to be associated with [Burrows-Wheeler transforms](http://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform), which are another topic in bioinformatics entirely.  
+**A:** Simply because it's a **tool** for bigWig files, which often end in **.bw**.  In addition, it follows the mold of interface set by [bedtools](https://code.google.com/p/bedtools/) or [samtools](http://samtools.sourceforge.net/).  Perhaps in retrospect, a little more creativity could have been put into the name because it could erroneously be thought to be associated with [Burrows-Wheeler transforms](http://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform), which are another topic in bioinformatics entirely.  
 
 ## Contact
 Please direct questions to [Andy Pohl](mailto:andy.pohl@crg.eu).
