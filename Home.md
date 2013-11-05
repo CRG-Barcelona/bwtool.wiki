@@ -45,5 +45,13 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME CFLAGS=-I$HOME
   2. Unforeseen issues.  A good example was when someone tried giving as input a file that didn't exist.  I try to anticipate as much as I can, because it's always more helpful to provide a nice error message that mentions the mistake than to just have the program crash silently.  
   3. Logical errors.  These are the most sinister because it indicates the program failed while doing computation.  These are the main types of bugs I'm most zealous about seeking and destroying and I will catch most of them before they're public.  Nevertheless they're still likely to be found sometimes... and when they are, hopefully I can fix it quickly after I'm made aware (or we... this is open-source now I suppose).
 
+**Q:** *Will it work in Windows?*
+
+**A:** Maybe, with [Cygwin](http://www.cygwin.com/).  I haven't had access to a Windows computer yet to try.  
+
+**Q:** *Is my computer powerful enough?*
+
+**A:** Although my Mac laptop is able to run bwtool just fine, its 8 GB of RAM is a limitation, particularly with data modification operations.  I tend to run bwtool on industrial-strength servers, where 40 GB of RAM or more is quite normal.  But I work with data from human cancer cell lines, so if I worked with yeast or even worms, my laptop would probably be sufficient.
+
 ## Contact
 Please direct questions to [Andy Pohl](mailto:andy.pohl@crg.eu).
