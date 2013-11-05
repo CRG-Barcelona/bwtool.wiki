@@ -43,7 +43,7 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME CFLAGS=-I$HOME
 **A:** I try my best to test the programs thoroughly, but ultimately some bugs will always be there.  Here are some common reasons:
   1. Malformed input.  Be very sure that your input conforms to expected formats.  I'm especially talking about [bed files](http://genome.ucsc.edu/FAQ/FAQformat.html) here... bigWigs are typically solid because they won't be created unless they're in the correct format).
   2. Unforeseen issues.  A good example was when someone tried giving as input a file that didn't exist.  I try to anticipate as much as I can, because it's always more helpful to provide a nice error message that mentions the mistake than to just have the program crash silently.  
-  3. Logical errors.  These are the most sinister because it indicates the program failed while doing computation.  These are the main types of bugs I'm most zealous about seeking and destroying and I will catch most of them before they're public.  Nevertheless they're still likely to be found sometimes... and when they are I'll try to help.
+  3. Logical errors.  These are the most sinister because it indicates the program failed while doing computation.  These are the main types of bugs I'm most zealous about seeking and destroying and I will catch most of them before they're public.  Nevertheless they're still likely to be found sometimes... and when they are, hopefully I can fix it quickly after I'm made aware (or we... this is open-source now I suppose).
 
 ## Contact
 Please direct questions to [Andy Pohl](mailto:andy.pohl@crg.eu).
