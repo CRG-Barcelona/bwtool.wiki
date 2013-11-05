@@ -53,5 +53,9 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME CFLAGS=-I$HOME
 
 **A:** Although my Mac laptop is able to run bwtool just fine, its 8 GB of RAM is a limitation, particularly with data modification operations.  I tend to run bwtool on industrial-strength servers, where 40 GB of RAM or more is quite normal.  But I work with data from human cancer cell lines, so if I worked with yeast or even worms, my laptop would probably be sufficient.
 
+**Q:** *Why is it called "bwtool"?*
+
+**A:** Simply because it's a **tool** for *b*ig*W*ig files and follows the mold of interface set by [bedtools](https://code.google.com/p/bedtools/) or [samtools](http://samtools.sourceforge.net/).  Perhaps in retrospect, a little more creativity could have been put into the name because it could erroneously be thought to be associated with [Burrows-Wheeler transforms](http://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform), which are another topic in bioinformatics entirely.  
+
 ## Contact
 Please direct questions to [Andy Pohl](mailto:andy.pohl@crg.eu).
