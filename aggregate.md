@@ -15,6 +15,8 @@ where:
 options:
    -starts          use starts of bed regions as opposed to the middles
    -ends            use ends of bed regions as opposed to the middles
+   -meta=m          use m bases of meta-region to put in middle between
+                    starts and ends of regions inputted
    -firstbase       in this case the zero base is used so output
                     has left+right+1 lines
    -expanded        output medians and standard deviations instead of just
