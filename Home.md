@@ -34,7 +34,7 @@ $ sudo make install
 If GSL is not detected in the configuration, it may be possible to install GSL in a home directory first by downloading the package from [this](http://ftpmirror.gnu.org/gsl/) site, unpacking the source archive, then compiling with `$ ./configure --prefix=$HOME; make; make install`.  Once GSL is installed, it's possible then to compile with bwtool by configuring first with LDFLAGS and CFLAGS variables set:
 
 ```
-$ ./configure --prefix=$HOME LDFLAGS=-L$HOME CFLAGS=-I$HOME
+$ ./configure --prefix=$HOME LDFLAGS=-L$HOME/lib CFLAGS=-I$HOME/include
 ```
 
 ## FAQ
