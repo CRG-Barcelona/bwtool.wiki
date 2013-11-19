@@ -20,3 +20,12 @@ configure: error: C compiler cannot create executables
 See `config.log' for more details.
 ```
 
+There's a quick way to find the right download.  Open XCode and go to "More Developer Tools":
+
+![](http://cromatina.crg.eu/bwtool/xcode.png)
+
+Then you'll see it:
+
+![](http://cromatina.crg.eu/bwtool/appledevdl.png)
+
+Install whichever Command-line Tools fits your setup and hopefully things will be working again.
