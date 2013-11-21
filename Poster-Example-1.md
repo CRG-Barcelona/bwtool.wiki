@@ -19,7 +19,7 @@ $  curl http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeSydhHis
 $  curl http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeSydhHistone/wgEncodeSydhHistoneMcf7InputUcdSig.bigWig -o input.bw
 ```
 
-2. Create a file from the GENCODE annotation containing merely the basic coordinates of the protein-coding genes i.e. chromosome, TSS, TTS, name, and strand.  Proper bed files have a score as the fifth field and strand as the sixth field.  Scores are not used by bwtool so can be set to zero:
+3. Create a file from the GENCODE annotation containing merely the basic coordinates of the protein-coding genes i.e. chromosome, TSS, TTS, name, and strand.  Proper bed files have a score as the fifth field and strand as the sixth field.  Scores are not used by bwtool so can be set to zero:
 
 ```
 $ zcat gencode.v18.annotation.gtf.gz \
