@@ -30,7 +30,8 @@ $ zcat gencode.v18.annotation.gtf.gz \
 Run **bwtool**:
 
 ```
-$ bwtool agg 5000:5000 -starts -long-form=TSS,H3K27ac,H3K27me3,H3K36me3,H3K9me3,input gencode_pc.bed \                  H3K27ac.bw,H3K27me3.bw,H3K36me3.bw,H3K9me3.bw,input.bw plot.txt
+$ bwtool agg 5000:5000 -starts -long-form=TSS,H3K27ac,H3K27me3,H3K36me3,H3K9me3,input gencode_pc.bed \
+             H3K27ac.bw,H3K27me3.bw,H3K36me3.bw,H3K9me3.bw,input.bw plot.txt
 ```
 
 Make a plot with R:
