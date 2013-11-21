@@ -1,4 +1,4 @@
-1. Install **bwtool**:
+Install **bwtool**:
 
 ```
 $  git clone https://github.com/andypohl/bwtool.git
@@ -8,7 +8,7 @@ $  make
 $  make install
 ```
 
-2. Obtain the ENCODE data from [here](http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeSydhHistone/).
+Obtain the ENCODE data from [here](http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeSydhHistone/).
 
 ```
 $  curl -O ftp://ftp.sanger.ac.uk/pub/gencode/release_18/gencode.v18.annotation.gtf.gz
@@ -19,7 +19,7 @@ $  curl http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeSydhHis
 $  curl http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeSydhHistone/wgEncodeSydhHistoneMcf7InputUcdSig.bigWig -o input.bw
 ```
 
-3. Create a file from the GENCODE annotation containing merely the basic coordinates of the protein-coding genes i.e. chromosome, TSS, TTS, name, and strand.  Proper bed files have a score as the fifth field and strand as the sixth field.  Scores are not used by bwtool so can be set to zero:
+Create a file from the GENCODE annotation containing merely the basic coordinates of the protein-coding genes i.e. chromosome, TSS, TTS, name, and strand.  Proper bed files have a score as the fifth field and strand as the sixth field.  Scores are not used by bwtool so can be set to zero:
 
 ```
 $ zcat gencode.v18.annotation.gtf.gz \
@@ -27,13 +27,13 @@ $ zcat gencode.v18.annotation.gtf.gz \
    | sed 's/\"//g;s/;//' | sort -k1,1 -k2,2n > gencode_pc.bed
 ```
 
-4. Run **bwtool**:
+Run **bwtool**:
 
 ```
 $ bwtool agg 5000:5000 -starts -long-form=TSS,H3K27ac,H3K27me3,H3K36me3,H3K9me3,input gencode_pc.bed \                  H3K27ac.bw,H3K27me3.bw,H3K36me3.bw,H3K9me3.bw,input.bw plot.txt
 ```
 
-5. Make a plot with R:
+Make a plot with R:
 
 ```
 > library(ggplot2)
