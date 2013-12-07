@@ -44,3 +44,5 @@ chr	0	4	R1	4	1.00,2.00,5.00,6.00
 chr	9	19	R2	10	5.00,6.00,6.00,0.00,2.00,3.00,3.00,10.00,4.00,4.00
 chr	28	35	R3	7	3.00,4.00,6.00,6.00,4.00,4.00,4.00
 ```
+
+The bed is repeated in the output, while including two new fields: (1) the number of datapoints extracted, and (2) the datapoints themselves.
