@@ -39,10 +39,38 @@ chr	28	35	R3
 Running the program with the **bed** extraction style will give a file like:
 
 ```
-$ bwtool extract bed beds/agg1.bed main.bw /dev/stdout
+$ bwtool extract bed agg1.bed main.bw /dev/stdout
 chr	0	4	R1	4	1.00,2.00,5.00,6.00
 chr	9	19	R2	10	5.00,6.00,6.00,0.00,2.00,3.00,3.00,10.00,4.00,4.00
 chr	28	35	R3	7	3.00,4.00,6.00,6.00,4.00,4.00,4.00
 ```
 
-The bed is repeated in the output, while including two new fields: (1) the number of datapoints extracted, and (2) the datapoints themselves.
+The bed is repeated in the output, while including two new fields: (1) the number of datapoints extracted, and (2) the datapoints themselves.  The **jsp** output is a lot different.  In this case, the bed isn't retained in the output, mostly just the data:
+
+```
+bwtool extract jsp agg1.bed main.bw /dev/stdout
+# R1
+1.00
+2.00
+5.00
+6.00
+# R2
+5.00
+6.00
+6.00
+0.00
+2.00
+3.00
+3.00
+10.00
+4.00
+4.00
+# R3
+3.00
+4.00
+6.00
+6.00
+4.00
+4.00
+4.00
+```
