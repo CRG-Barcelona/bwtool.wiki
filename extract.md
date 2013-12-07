@@ -22,3 +22,25 @@ options:
    -locus-name   in jsp output, output the region locus in genome browser coordinate
                  form (i.e. chrom:(chromStart+1)-chromEnd instead of the bed name
 ```
+
+## Examples
+Reusing the example from [aggregate](aggregate):
+
+![](http://cromatina.crg.eu/bwtool/agg1.png)
+
+there's a bed that looks like:
+
+```
+chr	0	4	R1
+chr	9	19	R2
+chr	28	35	R3
+```
+
+Running the program with the **bed** extraction style will give a file like:
+
+```
+$ bwtool extract bed beds/agg1.bed main.bw /dev/stdout
+chr	0	4	R1	4	1.00,2.00,5.00,6.00
+chr	9	19	R2	10	5.00,6.00,6.00,0.00,2.00,3.00,3.00,10.00,4.00,4.00
+chr	28	35	R3	7	3.00,4.00,6.00,6.00,4.00,4.00,4.00
+```
