@@ -28,3 +28,5 @@ chr	27	3.00
 chr	32	4.80
 chr	35	2.00
 ```
+
+This example is only to explain the inner-workings of the program.  A more useful example can be found [here](https://github.com/andypohl/bwtool/wiki/Poster-Example-2).
