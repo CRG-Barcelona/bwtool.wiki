@@ -1,3 +1,5 @@
+This is an example from [this poster](wiki/2013-poster.pdf).
+
 Obtaining the data for this isn't as straight-forward as the other example.  The data is available at the UCSC Genome Browser's [Table Browser page](http://genome-euro.ucsc.edu/cgi-bin/hgTables).  Make the following selections there:
 
 ![](http://cromatina.crg.eu/bwtool/dros-ex-1.png)
