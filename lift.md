@@ -14,7 +14,74 @@ options:
 ```
 
 ## Examples
+With the classic example:
 
+![](http://cromatina.crg.eu/bwtool/agg1.png)
+
+Suppose that the homologous region in another species has two parts of the original region mapped to it.  The first has a gap in the new region, while the second is inverted.  A chain file describing such a transition is (never mind the score field as 100... **bwtool** ignores it in this case):
+
+```
+chain 100 chr 36 + 0 8 chr 19 + 0 10 1
+3	0	2
+5
+
+chain 100 chr 36 + 10 20 chr 19 - 0 10 2
+10
+```
+
+For more information on chain files, see [this page](http://genome.ucsc.edu/goldenPath/help/chain.html).  The trickiest thing about the chain format is that the coordinates for the + and - strands are different: they always start at the 5' end of the strand.  So above, the start/end on the - strand is the first 10 bases in the new region while if it weren't inverted it would be bases 9-19.  Taken all together, the lift is represented in the following diagram:
+
+![](http://cromatina.crg.eu/bwtool/lift_ex.png)
+
+The main thing to note is that the 10th base in the new region is overlapped by both the first and the second chain.  Although a decision could be made to use one of the original bases: 5.0 in the case of Chain 1, or 2.0 in the case of Chain 2, **bwtool** instead removes this data.  In practice, this doesn't tend to occur very often.  liftOver chains generally don't have much overlap, but there's no specific rule that prohibits it.  When running **bwtool**, we get:
+
+```
+$ bwtool lift main.bw to_new_transposon_and_gap.chain new_main.bw -unlifted=bad.bed
+$ bigWigToWig new_main.bw /dev/stdout
+fixedStep chrom=chr start=1 step=1 span=1
+1
+2
+5
+fixedStep chrom=chr start=6 step=1 span=1
+6
+5
+3
+3
+fixedStep chrom=chr start=11 step=1 span=1
+4
+4
+10
+3
+3
+2
+0
+6
+6
+```
+
+We can further examine the mapping problems for each base in the original region by looking at the extra file generated:
+
+```
+$ cat bad.bed
+chr	7	multi_mapped_chr_9
+chr	8	deleted_in_destination
+chr	9	deleted_in_destination
+chr	19	multi_mapped_chr_9
+chr	20	deleted_in_destination
+chr	21	deleted_in_destination
+chr	22	deleted_in_destination
+chr	27	deleted_in_destination
+chr	28	deleted_in_destination
+chr	29	deleted_in_destination
+chr	30	deleted_in_destination
+chr	31	deleted_in_destination
+chr	32	deleted_in_destination
+chr	33	deleted_in_destination
+chr	34	deleted_in_destination
+chr	35	deleted_in_destination
+```
+
+### Large example
 For this example, we'll start with a larger example than usual.  Inside the "Stanf Nucleosome" track on the hg19/GRCh37 UCSC Genome Browser, there is a sample from K562. With just this and the UCSC Genes track turned on, and navigating to the SOD1 locus (chr21:33,031,935-33,041,243), the screenshot looks like:
 
 ![](http://cromatina.crg.eu/bwtool/hg19-sod1.png)
