@@ -29,7 +29,7 @@ chain 100 chr 36 + 10 20 chr 19 - 0 10 2
 10
 ```
 
-For more information on chain files, see [this page](http://genome.ucsc.edu/goldenPath/help/chain.html).  The trickiest thing about the chain format is that the coordinates for the + and - strands are different: they always start at the 5' end of the strand.  So above, the start/end on the - strand is the first 10 bases in the new region while if it weren't inverted it would be bases 9-19.  Taken all together, the lift is represented in the following diagram:
+For more information on chain files, see [this page](http://genome.ucsc.edu/goldenPath/help/chain.html).  The trickiest thing about the chain format is that the coordinates for the + and - strands are different: they always start at the 5' end of the strand.  So above, for Chain 2 the start/end on the - strand is the first 10 bases in the new region while if it weren't inverted it would be bases 9-19.  Taken all together, the lift is represented in the following diagram:
 
 ![](http://cromatina.crg.eu/bwtool/lift_ex.png)
 
