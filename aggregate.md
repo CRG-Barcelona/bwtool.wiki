@@ -3,20 +3,23 @@ Usage message:
 bwtool aggregate - produce plot data as averages surrounding given regions
    seen in the bigWig.
 usage:
-   bwtool aggregate left:right a.bed,b.bed,... x.bw,y.bw,... output.txt
-   bwtool aggregate left:right bed.lst bigWig.lst output.txt
+   bwtool aggregate up:down a.bed,b.bed,... x.bw,y.bw,... output.txt
+   bwtool aggregate up:down bed.lst bigWig.lst output.txt
+   bwtool aggregate up:meta:down a.bed,b.bed,... x.bw,y.bw,... output.txt
+   bwtool aggregate up:meta:down bed.lst bigWig.lst output.txt
 where:
-  left:right is a description of the range to use surrounding the
+  up:down is a description of the range to use surrounding the
          centers/starts. A value of 200:300 will create plot points
-         for -200 bp to +300 bp from the center of all the regions.
+         for 200 bp upstream to 300 bp downstream from the center of
+         all the regions.
   bed.lst/bigWig.lst are files containing lists of files to be used
          in place of a comma-separated list.
 
 options:
    -starts          use starts of bed regions as opposed to the middles
+                    (unavailable when using meta)
    -ends            use ends of bed regions as opposed to the middles
-   -meta=m          use m bases of meta-region to put in middle between
-                    starts and ends of regions inputted
+                    (unavailable when using meta)
    -firstbase       in this case the zero base is used so output
                     has left+right+1 lines
    -expanded        output medians and standard deviations instead of just
