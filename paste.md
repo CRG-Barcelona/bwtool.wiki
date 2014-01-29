@@ -5,8 +5,9 @@ bwtool paste - simultaneously output same regions of multiple bigWigs
 usage:
    bwtool paste input1.bw input2.bw input3.bw ...
 options:
-   -header         put header with labels from file or filenames
-   -skip-NA        don't output lines (bases) where one of the inputs is NA
+   -header           put header with labels from file or filenames
+   -consts=c1,c2...  add constants to output lines
+   -skip-NA          don't output lines (bases) where one of the inputs is NA
 ```
 
 ## Examples
