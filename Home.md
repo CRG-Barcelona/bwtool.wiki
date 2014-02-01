@@ -57,5 +57,9 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME/lib CFLAGS=-I$HOME/include
 
 **A:** Simply because it's a **tool** for bigWig files, which often end in **.bw**.  In addition, it follows the mold of interface set by [bedtools](https://code.google.com/p/bedtools/) or [samtools](http://samtools.sourceforge.net/).  Perhaps in retrospect, a little more creativity could have been put into the name because it could erroneously be thought to be associated with [Burrows-Wheeler transforms](http://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform), which are another topic in bioinformatics entirely.  
 
+**Q:** *How do I cite bwtool?*
+
+**A:** There is a short article in [Bioinformatics](http://bioinformatics.oxfordjournals.org/content/early/2014/01/30/bioinformatics.btu056.abstract?keytype=ref&ijkey=P7F4QXBmWvI8Kyj).  (It's online-only at the moment awaiting awaiting a print edition).
+
 ## Contact
 Please direct questions to [Andy Pohl](mailto:andy.pohl@crg.eu).
