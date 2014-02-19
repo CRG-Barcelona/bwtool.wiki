@@ -59,7 +59,7 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME/lib CFLAGS=-I$HOME/include
 
 **Q:** *How do I cite bwtool?*
 
-**A:** There is a short article in [Bioinformatics](http://bioinformatics.oxfordjournals.org/content/early/2014/01/30/bioinformatics.btu056.abstract?keytype=ref&ijkey=P7F4QXBmWvI8Kyj).  (It's online-only at the moment awaiting awaiting a print edition).
+**A:** There is a short article in [Bioinformatics](http://bioinformatics.oxfordjournals.org/content/early/2014/02/16/bioinformatics.btu056).
 
 ## Contact
 Please direct questions to [Andy Pohl](mailto:andy.pohl@crg.eu).
