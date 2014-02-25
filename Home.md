@@ -68,6 +68,7 @@ $ ./configure --prefix=$HOME LDFLAGS=-L$HOME/lib CFLAGS=-I$HOME/include
 This code is freeware and basically unrestricted in its use to copy, change, and redistribute as desired.
 * The code in [kent/src/jkOwnLib](http://genome-source.cse.ucsc.edu/gitweb/?p=kent.git;a=tree;f=src/jkOwnLib) is nearly the opposite: it's code that is copyrighted by Jim Kent and only available through a license by his company.  This is includes the code for the BLAT alignment software.
 * [kent/src/hg](http://genome-source.cse.ucsc.edu/gitweb/?p=kent.git;a=tree;f=src/hg) contains code for the UCSC Genome Browser and is copyrighted by the University of California.
+
 It is a pity that [the bwtool paper](http://bioinformatics.oxfordjournals.org/content/early/2014/02/16/bioinformatics.btu056) incorrectly stated that libjkweb was copyrighted in a more restricted way.  Perhaps a corrigendum will be mentioned to the publisher if this isn't deemed visible enough.
 
 ## Contact
