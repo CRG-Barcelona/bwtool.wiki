@@ -475,7 +475,11 @@ If we ask for a range like 2:5:2 then the aggregate alignment will look like:
 | R2 |  5 | 5  | M | M | M | M | M | 2 | 2 |
 | R3 | NA | 2  | M | M | M | M | M | 2 | NA |
 
-Before the aggregation step, it is necessary to calculate the meta values.  Because R2 and R3 are both larger than 5 bases, the data is contracted, while on the other hand, the data in R1 is expanded.  For R2 it is quite easy because 10 is a multiple of 5.  The meta values are then:
+Before the aggregation step, it is necessary to calculate the meta values.  Because R2 and R3 are both larger than 5 bases, the data is contracted, while on the other hand, the data in R1 is expanded.  For R2 it is quite easy because 10 is a multiple of 5.  We can represent the rescaling of bases in the following figure:
+
+![](http://cromatina.crg.eu/bwtool/meta.png)
+
+The meta values are then:
 
 | Meta Base | R1 bases | R1 | R2 bases | R2 | R3 bases | R3 |
 | --- | --- | --- | --- | --- | --- | --- |
