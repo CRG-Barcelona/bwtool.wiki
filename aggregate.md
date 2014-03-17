@@ -460,3 +460,58 @@ the above output can be exactly replicated using the following, shorter, command
 ```
 $ bwtool agg 3:3 beds.lst bigwigs.lst /dev/stdout
 ```
+## Meta functionality
+When the meta value is specified in the range argument, this means the regions are aligned at both the start and end coordinate of each bed row and the region in between is artificially set to be **meta** bases long.  So for example, if the typical exon is 100 bases long, then setting a meta value of 100 will be reasonable.  The resulting data within each bed region is expanded or contracted across the same number of bases, depending on whether the original region is larger or smaller than the meta region.  Exons that are 150 bases long will result in meta bases that consist of more than one original base, averaging is done to achieve this.  Exons that are smaller than the meta region will result in meta bases that use less than one original base, however averaging may still be involved if a particular meta base maps across two original bases.  
+
+For example, in the original example, R1 is 4 bases, R2 is 10 bases and R3 is 7 bases:
+
+![](http://cromatina.crg.eu/bwtool/agg1.png)
+
+If we ask for a range like 2:5:2 then the aggregate alignment will look like:
+
+|  | U2 | U1 | M1 | M2 | M3 | M4 | M5 | D1 | D2 |   
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | NA | NA | M | M | M | M | M | 5 | 3 |
+| R2 |  5 | 5  | M | M | M | M | M | 2 | 2 |
+| R3 | NA | 2  | M | M | M | M | M | 2 | NA |
+
+Before the aggregation step, it is necessary to calculate the meta values.  Because R2 and R3 are both larger than 5 bases, the data is contracted, while on the other hand, the data in R1 is expanded.  For R2 it is quite easy because 10 is a multiple of 5.  The meta values are then:
+
+| Meta Base | R1 bases | R1 | R2 bases | R2 | R3 bases | R3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 (4/4) | **1.0** | 1 (5/10), 2 (5/10) | 5(5/10) + 6(5/10) = **5.5** | 1 (5/7), 2 (2/7) | 3(5/7) + 4(2/7) = **3.29** |
+| 2 | 1 (1/4), 2 (3/4) | (1/4) + 2(3/4) = **1.75** | 3 (5/10), 4 (5/10) | 6(5/10) + 0(5/10) = **3.0** | 2 (3/7), 3 (4/7) | 4(3/7) + 6(4/7) = **5.14** |
+| 3 | 2 (2/4), 3 (2/4) | 2(2/4) + 5(2/4) = **3.5** | 5 (5/10), 6 (5/10) | 2(5/10) + 3(5/10) = **2.5** | 3 (1/7), 4 (5/7), 5 (1/7) | 6(1/7) + 6(5/7) + 4(1/7) = **5.71** |
+| 4 | 3 (3/4), 1 (1/4) | 5(3/4) + 6(1/4) = **5.25** | 7 (5/10), 8 (5/10) | 3(5/10) + 10(5/10) = **6.5** | 5 (4/7), 6 (3/7) | 4(4/7) + 4(3/7) = **4.0** |
+| 5 | 4 (4/4) | **6.0** | 9 (5/10), 10 (5/10) | 4(5/10) + 4(5/10) = **4.0** | 6 (2/7), 7 (5/7) | 4(2/7) + 4(5/7) = **4.0** |
+
+Now that we have the meta signal calculated, we can update the data alignment:
+
+|  | U2 | U1 | M1 | M2 | M3 | M4 | M5 | D1 | D2 |   
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | NA | NA | 1.0 | 1.75 | 3.5 | 5.25 | 6.0 | 5 | 3 |
+| R2 |  5 | 5  | 5.5 | 3.0 | 2.5 | 6.5 | 4.0 | 2 | 2 |
+| R3 | NA | 2  | 3.29 | 5.14 | 5.71 | 4.0 | 4.0 | 2 | NA |
+
+which is then ready to be aggregated accordingly:
+
+|  | U2 | U1 | M1 | M2 | M3 | M4 | M5 | D1 | D2 |   
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Agg | 5.0 | 3.5 | 3.26 | 3.30 | 3.90 | 5.25 | 4.67 | 3.0 | 2.5 |
+
+and we can check this with bwtool:
+
+```
+$ bwtool agg 2:5:2 agg1.bed main.bw /dev/stdout
+-2	5.000000
+-1	3.500000
+1	3.261905
+2	3.297619
+3	3.904762
+4	5.250000
+5	4.666667
+# meta part ends here
+6	3.000000
+7	2.500000
+```
+Note that the downstream aggregate coordinates continue counting from the meta coordinate. The reason for this is that most graphing software expects there to only be one zero per dimension.  In some cases, such as in R, labels may be manually changed.  The comment in the output is to help with any confusion arising from this.
