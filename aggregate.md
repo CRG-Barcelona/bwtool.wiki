@@ -519,3 +519,27 @@ $ bwtool agg 2:5:2 agg1.bed main.bw /dev/stdout
 7	2.500000
 ```
 Note that the downstream aggregate coordinates continue counting from the meta coordinate. The reason for this is that most graphing software expects there to only be one zero per dimension.  In some cases, such as in R, labels may be manually changed.  The comment in the output is to help with any confusion arising from this.
+
+### Experimental -meta-scale-all
+
+The meta parameter is meant to align the signal of starts/ends of variable-sized regions. By default the upstream and downstream parameters are unscaled. So specifying 200:1000:200 for gene regions will shrink/expand all genes to be 1000 bp but the 200 bases upstream and downstream are not scaled in any way. The -meta-scale-all option will cause these regions to first scale to the size of the gene based on the proportion specified by the upstream:meta:downstream parameter. Once all sizes are known, the region is treated in the same way as a meta region, and the signal is expanded or contracted to fit. In this way, the meta scale is uniform across the upstream, meta, and downstream regions.
+
+Below is an example of how the upstream and downstream regions are captured prior to fitting meta sizes specified as 2:5:2, (modifying the classic example a bit so that there's no missing data): 
+
+![](http://cromatina.crg.eu/bwtool/meta_scales.png)
+
+In this case, for R2, the region is 10 bases long so a meta base is 10/5 = 2 bases. With a 2 base meta size, 2x2 = 4 bases are needed from the upstream and downstream if the -meta-scale-all option is used (in green). If the -meta-scale-all option is not used, then just 2 bases are used by default (purple). R3 is a different size than R2, but without the -meta-scale-all option, both use an equivalent amount of signal for aggregation in the upstream and downstream regions. With the -meta-scale-all option, R3 has a meta base size of 7/5 = 1.4 bases, and therefore uses 2x1.4 = 2.8 bases of signal for the eventual aggregation.  Calculating the second upstream metabase for R3 would then take into account 80% of the signal of base 26 (0.8 x 2 = 1.6), and 60% of the signal of base 27 (0.6 x 1 = 0.6), the sum of which is 2.2, which then divided by 1.4 is 1.571.  We can see this running bwtool:
+
+```
+$ bwtool agg 2:5:2 r3.bed main-alt.bw /dev/stdout -meta-scale-all
+-2	1.571428
+-1	1.714286
+1	3.285714
+2	5.142857
+3	5.714286
+4	4.000000
+5	4.000000
+# meta part ends here
+6	2.000000
+7	nan
+```
