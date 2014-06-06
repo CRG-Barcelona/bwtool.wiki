@@ -9,31 +9,43 @@ bwtool's functionality is subdivided into subprograms that roughly fall into thr
 | [extract](wiki/extract) | [aggregate](wiki/aggregate) | [fill](wiki/fill) |
 | [matrix](wiki/matrix) | [chromgraph](wiki/chromgraph) | [lift](wiki/lift) |
 | [paste](wiki/paste) | [distribution](wiki/distribution) | [remove](wiki/remove) | 
-| [random](wiki/random)\* | [find](wiki/find) | [shift](wiki/shift) | 
+| random\* | [find](wiki/find) | [shift](wiki/shift) | 
 | [sax](wiki/sax) | [summary](wiki/summary) |
 | [window](wiki/window) | | |
 
-\* normally available when linking to the GNU Scientific Library [(GSL)](http://www.gnu.org/software/gsl/), but at this time unavailable, pending maintenance.  
+\* _deleted_ (6 June 2014) 
 
 ## Installation
-Installing bwtool should just be a matter of a few commands, hopefully.  Required are [libpng](http://www.libpng.org/), libm, and [zlib](http://www.zlib.net/), all of which are included in modern linux distributions or Macs with the XCode command-line utilities installed.
+Installing bwtool should just be a matter of a few commands, hopefully.  [libbeato](https://github.com/CRG-Barcelona/libbeato) is the only requirement.
 
-To install bwtool, there are two options for obtaining the source code:
-  1. Download an archive of a release from the [releases page](https://github.com/andypohl/bwtool/releases).
-  2. Use git to directly clone the repository locally i.e. `$ git clone https://github.com/andypohl/bwtool.git`
-
-Once the source archive is obtained, unpack/unzip it and do the following:
-
+To install bwtool system-wide (i.e. with root/sudo access): 
 ```
-$ cd bwtool/
+$ git clone https://github.com/CRG-Barcelona/libbeato.git
+$ git clone https://github.com/andypohl/bwtool.git
+$ cd libbeato/
+$ ./configure
+$ make
+$ sudo make install
+$ cd ../bwtool/
 $ ./configure
 $ make
 $ sudo make install
 ```
-
-If GSL is not detected in the configuration, it may be possible to install GSL in a home directory first by downloading the package from [this](http://ftpmirror.gnu.org/gsl/) site, unpacking the source archive, then compiling with `$ ./configure --prefix=$HOME; make; make install`.  Once GSL is installed, it's possible then to compile with bwtool by configuring first with LDFLAGS and CFLAGS variables set:
-
+to install bwtool locally: 
 ```
+$ git clone https://github.com/CRG-Barcelona/libbeato.git
+$ git clone https://github.com/andypohl/bwtool.git
+$ cd libbeato/
+$ ./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}/lib
+$ make
+$ make install
+$ cd ../bwtool/
+$ ./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}/lib
+$ make
+$ make install
+```
+
+
 $ ./configure --prefix=$HOME LDFLAGS=-L$HOME/lib CFLAGS=-I$HOME/include
 ```
 
