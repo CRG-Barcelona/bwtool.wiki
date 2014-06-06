@@ -20,29 +20,29 @@ Installing bwtool should just be a matter of a few commands, hopefully.  [libbea
 
 To install bwtool system-wide (i.e. with root/sudo access): 
 ```
-$ git clone https://github.com/CRG-Barcelona/libbeato.git
-$ git clone https://github.com/CRG-Barcelona/bwtool.git
-$ cd libbeato/
-$ ./configure
-$ make
-$ sudo make install
-$ cd ../bwtool/
-$ ./configure
-$ make
-$ sudo make install
+git clone https://github.com/CRG-Barcelona/libbeato.git
+git clone https://github.com/CRG-Barcelona/bwtool.git
+cd libbeato/
+./configure
+make
+sudo make install
+cd ../bwtool/
+./configure
+make
+sudo make install
 ```
 to install bwtool locally: 
 ```
-$ git clone https://github.com/CRG-Barcelona/libbeato.git
-$ git clone https://github.com/CRG-Barcelona/bwtool.git
-$ cd libbeato/
-$ ./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}/lib
-$ make
-$ make install
-$ cd ../bwtool/
-$ ./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}/lib
-$ make
-$ make install
+git clone https://github.com/CRG-Barcelona/libbeato.git
+git clone https://github.com/CRG-Barcelona/bwtool.git
+cd libbeato/
+./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}/lib
+make
+make install
+cd ../bwtool/
+./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}/lib
+make
+make install
 ```
 ## FAQ
 **Q:** *The program crashed with a "Segmentation fault" or "Abort" at some stage while it was running.  Why?*
