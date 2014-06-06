@@ -21,7 +21,7 @@ Installing bwtool should just be a matter of a few commands, hopefully.  [libbea
 To install bwtool system-wide (i.e. with root/sudo access): 
 ```
 $ git clone https://github.com/CRG-Barcelona/libbeato.git
-$ git clone https://github.com/andypohl/bwtool.git
+$ git clone https://github.com/CRG-Barcelona/bwtool.git
 $ cd libbeato/
 $ ./configure
 $ make
@@ -34,7 +34,7 @@ $ sudo make install
 to install bwtool locally: 
 ```
 $ git clone https://github.com/CRG-Barcelona/libbeato.git
-$ git clone https://github.com/andypohl/bwtool.git
+$ git clone https://github.com/CRG-Barcelona/bwtool.git
 $ cd libbeato/
 $ ./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}/lib
 $ make
