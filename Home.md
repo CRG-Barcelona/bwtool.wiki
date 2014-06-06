@@ -44,11 +44,6 @@ $ ./configure --prefix=$HOME CFLAGS="-g -O0 -I${HOME}/include" LDFLAGS=-L${HOME}
 $ make
 $ make install
 ```
-
-
-$ ./configure --prefix=$HOME LDFLAGS=-L$HOME/lib CFLAGS=-I$HOME/include
-```
-
 ## FAQ
 **Q:** *The program crashed with a "Segmentation fault" or "Abort" at some stage while it was running.  Why?*
 
