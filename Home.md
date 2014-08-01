@@ -14,6 +14,9 @@ bwtool's functionality is subdivided into subprograms that roughly fall into thr
 
 \* _deleted_ (6 June 2014) 
 
+### In-depth usage examples
+To get an idea of how to use bwtool from real-world examples, the [examples](wiki/examples) page lists a number of those scenarios, some of them presented in workshops.
+
 ## Installation
 Installing bwtool should just be a matter of a few commands, hopefully.  [libbeato](https://github.com/CRG-Barcelona/libbeato) is the only requirement.
 
