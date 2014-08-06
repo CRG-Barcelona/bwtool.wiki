@@ -19,16 +19,16 @@ import sys
 import numpy
  
 for line in sys.stdin:
-line = line.rstrip()
-if line.startswith("fixedStep"):
-# no multiplying on WIG header lines
-print line
-else:
-# multiply
-words = line.split('\t')
-first = float(words[0])
-second = float(words[1])
-product = first * second
-# decimal precision to .1 (might want more)
-print "%0.1f" % (product)
+    line = line.rstrip()
+    if line.startswith("fixedStep"):
+        # no multiplying on WIG header lines
+        print line
+    else:
+        # multiply
+        words = line.split('\t')
+        first = float(words[0])
+        second = float(words[1])
+        product = first * second
+        # decimal precision to .1 (might want more)
+        print "%0.1f" % (product)
 ``` 
