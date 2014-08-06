@@ -60,4 +60,12 @@ for line in sys.stdin:
         product = first * second
         # decimal precision to .01 (might want more)
         print "%0.2f" % (product)
-``` 
+```
+To perform the multiplication:
+```
+$ time bwtool paste esc-H4k20me1.bw 36mer.bw -skip-NA -wigtype=fix | python bwtool_paste_mult.py > mappable-esc-H4k20me1.wig
+```
+then a new bigWig must be constructed:
+```
+$ time wigToBigWig mappable-esc-H4k20me1.wig 
+```
