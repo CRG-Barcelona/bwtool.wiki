@@ -4,12 +4,12 @@ We want to adjust this signal using the mappability, a signal from 0 to 1, with 
 
 First we need to download the data.  For this, [paraFetch](http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/paraFetch) (linux x86_64 binary), is particularly useful:
 ```
-paraFetch 30 10 http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneH1hescH4k20me1StdSig.bigWig esc-H4k20me1.bw
-paraFetch 30 10 http://hgdownload.cse.ucsc.edu/goldenPath/hg18/encodeDCC/wgEncodeMapability/wgEncodeCrgMapabilityAlign36mer.bw.gz 36mer.bw.gz
+$ paraFetch 30 10 http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneH1hescH4k20me1StdSig.bigWig esc-H4k20me1.bw
+$ paraFetch 30 10 http://hgdownload.cse.ucsc.edu/goldenPath/hg18/encodeDCC/wgEncodeMapability/wgEncodeCrgMapabilityAlign36mer.bw.gz 36mer.bw.gz
 ```
 The mappability bigWig is zipped for some odd reason, so needs to be unzipped:
 ```
-gunzip 36mer.bw.gz
+$ gunzip 36mer.bw.gz
 ```
 To multiply these two bigWigs together, we will use the [wiki/paste](bwtool paste) command, combined with a python script that performs the calculation and outputs a WIG file, which we will then convert to bigWig.  The python program [https://gist.github.com/andypohl/bf24a1bc20606ec5edea](bwtool_paste_mult.py) is very simple:
 ```python
