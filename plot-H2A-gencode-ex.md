@@ -7,3 +7,7 @@ $ zcat gencode.v20.annotation.gtf.gz \
   | sort -k1,1 -k2,2n > gencode_pc.bed
 ```
 then we'll download the bigWig file (from ENCODE hESC cells):
+```
+$ paraFetch 30 10 http://hgdownload.cse.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeBroadHistone/wgEncodeBroadHistoneH1hescH4k20me1StdSig.bigWig esc-H4k20me1.bw
+```
+then we'll run [bwtool aggregate](aggregate) to average all the H2A signal upstream and downstream of the TSS of each of these genes from GENCODE:
