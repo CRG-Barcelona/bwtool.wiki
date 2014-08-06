@@ -11,7 +11,7 @@ The mappability bigWig is zipped for some odd reason, so needs to be unzipped:
 ```
 $ gunzip 36mer.bw.gz
 ```
-To multiply these two bigWigs together, we will use the [wiki/paste](bwtool paste) command, combined with a python script that performs the calculation and outputs a WIG file, which we will then convert to bigWig.  The python program [https://gist.github.com/andypohl/bf24a1bc20606ec5edea](bwtool_paste_mult.py) is very simple:
+To multiply these two bigWigs together, we will use the [bwtool paste](wiki/paste) command, combined with a python script that performs the calculation and outputs a WIG file, which we will then convert to bigWig.  The python program [bwtool_paste_mult.py](https://gist.github.com/andypohl/bf24a1bc20606ec5edea) is very simple:
 ```python
 # multiplies two columns of a bwtool paste -wigtype=fix
  
