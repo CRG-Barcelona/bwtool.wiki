@@ -29,6 +29,6 @@ for line in sys.stdin:
         first = float(words[0])
         second = float(words[1])
         product = first * second
-        # decimal precision to .1 (might want more)
-        print "%0.1f" % (product)
+        # decimal precision to .01 (might want more)
+        print "%0.2f" % (product)
 ``` 
