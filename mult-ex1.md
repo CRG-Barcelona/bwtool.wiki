@@ -11,6 +11,35 @@ The mappability bigWig is zipped for some odd reason, so needs to be unzipped:
 ```
 $ gunzip 36mer.bw.gz
 ```
+It's good to get a feel for these bigWigs with some general information. This can be retrieved with the [bigWigInfo tool]():
+```
+$ bigWigInfo esc-H4k20me1.bw 
+version: 4
+isCompressed: yes
+isSwapped: 0
+primaryDataSize: 413,125,101
+primaryIndexSize: 2,852,828
+zoomLevels: 10
+chromCount: 24
+basesCovered: 2,262,532,085
+mean: 2.733687
+min: 0.040000
+max: 17036.900391
+std: 8.028273
+$ bigWigInfo 36mer.bw 
+version: 4
+isCompressed: yes
+isSwapped: 0
+primaryDataSize: 1,173,927,845
+primaryIndexSize: 9,280,784
+zoomLevels: 10
+chromCount: 25
+basesCovered: 2,858,018,176
+mean: 0.789624
+min: 0.000002
+max: 1.000000
+std: 0.385430
+```
 To multiply these two bigWigs together, we will use the [bwtool paste](paste) command, combined with a python script that performs the calculation and outputs a WIG file, which we will then convert to bigWig.  The python program [bwtool_paste_mult.py](https://gist.github.com/andypohl/bf24a1bc20606ec5edea) is very simple:
 ```python
 # multiplies two columns of a bwtool paste -wigtype=fix
